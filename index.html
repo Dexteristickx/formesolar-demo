@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forme Solar | Premium Battery & Solar Systems</title>
+    <meta name="description" content="Protect your home from California grid blackouts. Premium solar and battery storage installations.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --space-black: #050505;
+            --dark-surface: #121212;
+            --dark-card: #1e1e1e;
+            --electric-amber: #f59e0b;
+            --amber-hover: #d97706;
+            --text-light: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border-dark: #333333;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--space-black);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--electric-amber);
+            text-align: center;
+            padding: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            border-bottom: 1px solid rgba(245, 158, 11, 0.2);
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 5%;
+            position: relative;
+            z-index: 100;
+        }
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: var(--text-light);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo span { color: var(--electric-amber); font-weight: 400; }
+        
+        .nav-phone {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .nav-phone i { color: var(--electric-amber); }
+
+        /* Hero Section */
+        .hero {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            min-height: 85vh;
+            padding: 0 5%;
+            position: relative;
+        }
+
+        /* Background Glow Effect */
+        .glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(245, 158, 11, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .hero-text {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-right: 40px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .hero-tag {
+            display: inline-block;
+            border: 1px solid var(--border-dark);
+            padding: 6px 12px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            align-self: flex-start;
+        }
+        .hero-tag span { color: var(--electric-amber); }
+
+        .hero-text h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            line-height: 1.05;
+            letter-spacing: -1.5px;
+            margin-bottom: 25px;
+        }
+        .hero-text p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            max-width: 550px;
+            font-weight: 300;
+        }
+
+        .tech-features {
+            display: flex;
+            gap: 30px;
+        }
+        .tech-feature {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .tech-feature i { color: var(--electric-amber); font-size: 1.5rem; }
+        .tech-feature span { font-weight: 600; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;}
+        .tech-feature small { color: var(--text-muted); font-size: 0.8rem; }
+
+        /* The Premium Funnel Card */
+        .funnel-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 10;
+        }
+        .funnel-card {
+            background: var(--dark-card);
+            width: 100%;
+            max-width: 480px;
+            padding: 40px;
+            border-radius: 16px;
+            border: 1px solid var(--border-dark);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        .funnel-card h3 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .funnel-card p {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 30px;
+        }
+
+        .form-group { margin-bottom: 20px; }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .dark-input {
+            width: 100%;
+            padding: 16px;
+            background: var(--space-black);
+            border: 1px solid var(--border-dark);
+            color: var(--text-light);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: 0.3s;
+            outline: none;
+        }
+        .dark-input:focus {
+            border-color: var(--electric-amber);
+            box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.2);
+        }
+
+        /* Custom Radio Buttons for Battery Options */
+        .radio-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        .radio-option {
+            position: relative;
+        }
+        .radio-option input {
+            display: none;
+        }
+        .radio-label {
+            display: block;
+            padding: 15px;
+            background: var(--space-black);
+            border: 1px solid var(--border-dark);
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .radio-option input:checked + .radio-label {
+            border-color: var(--electric-amber);
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--electric-amber);
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: var(--electric-amber);
+            color: var(--space-black);
+            padding: 18px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+            font-family: inherit;
+        }
+        .btn-submit:hover {
+            background: var(--amber-hover);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 992px) {
+            .hero { grid-template-columns: 1fr; padding-bottom: 60px; }
+            .hero-text { padding-right: 0; text-align: center; margin-bottom: 40px; align-items: center; }
+            .hero-text h1 { font-size: 3rem; }
+            .tech-features { justify-content: center; flex-wrap: wrap; }
+            .hero-tag { align-self: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        ⚠️ NEM 3.0 ALERT: Maximize your savings by bundling Solar + Battery Storage.
+    </div>
+
+    <nav>
+        <a href="#" class="logo">FORME<span>SOLAR</span></a>
+        <a href="#" class="nav-phone"><i class="fa-solid fa-phone"></i> Request Callback</a>
+    </nav>
+
+    <div class="glow"></div>
+
+    <section class="hero">
+        <div class="hero-text">
+            <div class="hero-tag"><span>•</span> Premium Energy Security</div>
+            <h1>Blackout Proof Your Home.</h1>
+            <p>Don't rely on an unstable grid. Take control of your energy with Forme Solar's high-tech solar and battery backup solutions.</p>
+            
+            <div class="tech-features">
+                <div class="tech-feature">
+                    <i class="fa-solid fa-car-battery"></i>
+                    <span>Battery Backup</span>
+                    <small>Outage Protection</small>
+                </div>
+                <div class="tech-feature">
+                    <i class="fa-solid fa-microchip"></i>
+                    <span>Smart Tech</span>
+                    <small>NEM 3.0 Optimized</small>
+                </div>
+                <div class="tech-feature">
+                    <i class="fa-solid fa-house-chimney"></i>
+                    <span>Roofing</span>
+                    <small>Seamless Integration</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="funnel-container">
+            <div class="funnel-card">
+                <h3>Design Your System</h3>
+                <p>Tell us what you need for a custom engineering report.</p>
+                
+                <form onsubmit="event.preventDefault(); alert('Lead Submitted! (Demo Mode)');">
+                    
+                    <div class="form-group">
+                        <label>Do you need Battery Storage?</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" name="battery" id="bat-yes" checked>
+                                <label for="bat-yes" class="radio-label">Yes, Backup Power</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="battery" id="bat-no">
+                                <label for="bat-no" class="radio-label">No, Solar Only</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Average Monthly Bill</label>
+                        <select class="dark-input" required>
+                            <option value="">-- Select Average --</option>
+                            <option value="low">$100 - $300</option>
+                            <option value="med">$301 - $600</option>
+                            <option value="high">$601+</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" class="dark-input" placeholder="Enter your email" required>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Get My Custom Quote</button>
+                    <p style="font-size: 0.75rem; margin-top: 15px; margin-bottom: 0;"><i class="fa-solid fa-shield-halved"></i> Your data is heavily encrypted and secure.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>
